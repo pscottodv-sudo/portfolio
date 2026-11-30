@@ -323,24 +323,6 @@ html.no-gl .work-list{display:block}
 .proj-back{margin-top:clamp(28px,4vw,48px)}
 .proj-next[hidden]{display:none}
 
-/* ---------- language screen ---------- */
-.lang-gate{position:fixed;inset:0;z-index:100;display:none;background:var(--ground);
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:calc(24px + env(safe-area-inset-top, 0px)) calc(24px + env(safe-area-inset-bottom, 0px))}
-html.has-js:not(.lang-set) .lang-gate{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(32px,6vh,64px);text-align:center}
-html.has-js:not(.lang-set),html.has-js:not(.lang-set) body{overflow:hidden}
-.lang-eyebrow{margin:0;color:var(--muted)}
-.lang-title{margin:0;font-size:clamp(34px,7vw,112px);display:flex;flex-direction:column;align-items:center;gap:.1em;text-align:center;max-width:100%}
-.lang-line{display:block}
-.lang-alt{color:var(--muted)}
-.lang-btns{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:14px;justify-content:center;width:100%}
-.lang-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:88px;padding:18px 20px;margin:0;
-  border:1px solid var(--hair);border-radius:18px;background:transparent;color:var(--ink);cursor:pointer;text-align:center;line-height:1;
-  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
-.lang-btn .lang-name{display:block;font-family:var(--display);font-weight:700;font-size:clamp(22px,2.2vw,30px);letter-spacing:-.01em;line-height:1}
-.lang-btn .lang-code{display:block;color:var(--muted);line-height:1;transition:color .35s var(--ease)}
-.lang-btn:hover,.lang-btn:focus-visible{background:var(--ink);color:var(--ground);border-color:var(--ink)}
-.lang-btn:hover .lang-code,.lang-btn:focus-visible .lang-code{color:var(--ground)}
-@media (max-width:480px){.lang-btns{grid-template-columns:minmax(0,280px)}.lang-btn{min-height:84px}}
 .lang-toggle{min-width:24px}
 @media (max-width:420px){.nl-work{display:none}}
 
@@ -410,15 +392,6 @@ body{margin:0}
 </head>
 <body>
 <noscript><div style="padding:24px;max-width:60ch"><h1>Paolo Scotto di Vettimo</h1><p>Photographer, director of photography (DoP) and colorist based in Naples and Milan. Fashion editorials, fashion films, music videos and reportage.</p><p>Fotografo, direttore della fotografia e colorist tra Napoli e Milano.</p><p><a href="/work/">Projects</a> · <a href="/about/">About</a></p><p><a href="mailto:info@paoloscotto.it">info@paoloscotto.it</a> · <a href="https://www.instagram.com/paoloscottodv/">Instagram</a></p></div></noscript>
-
-<div class="lang-gate" id="langGate" role="dialog" aria-modal="true" aria-labelledby="langTitle">
-  <p class="mono lang-eyebrow">Paolo Scotto di Vettimo</p>
-  <h2 class="lang-title display" id="langTitle"><span class="lang-line">Choose your language</span><span class="lang-line lang-alt">Scegli la lingua</span></h2>
-  <div class="lang-btns">
-    <button class="lang-btn" type="button" data-lang="it"><span class="lang-name">Italiano</span></button>
-    <button class="lang-btn" type="button" data-lang="en"><span class="lang-name">English</span></button>
-  </div>
-</div>
 
 <div class="progress" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><span data-en="View" data-it="Guarda">View</span></div>
@@ -1020,20 +993,10 @@ body{margin:0}
     if (hooks.ribbons) hooks.ribbons();
     if (!proj.hidden && current >= 0) fillProject(current);
   }
-  var langChosen, langReady = new Promise(function(r){ langChosen = r; });
-  var gate = $('#langGate');
-  var guess = (navigator.language || '').toLowerCase().indexOf('it') === 0 ? 'it' : 'en';
-  setTimeout(function(){ var b = $('.lang-btn[data-lang="' + guess + '"]', gate); if (b) b.focus({preventScroll: true}); }, 60);
-  if (PREVIEW && window.__preview && window.__preview.lang) setTimeout(function(){ var b = $('.lang-btn[data-lang="' + window.__preview.lang + '"]', gate); if (b) b.click(); }, 30);
-  $$('.lang-btn', gate).forEach(function(b){
-    b.addEventListener('click', function(){
-      if (root.classList.contains('lang-set')) return;
-      applyLang(b.getAttribute('data-lang'));
-      var done = function(){ root.classList.add('lang-set'); langChosen(); };
-      if (motion) gsap.to(gate, {clipPath: 'inset(0% 0% 100% 0%)', duration: 0.9, ease: 'expo.inOut', onComplete: done});
-      else done();
-    });
-  });
+  /* the site opens straight in English; the toggle in the nav switches language */
+  applyLang(PREVIEW && window.__preview && window.__preview.lang ? window.__preview.lang : 'en');
+  root.classList.add('lang-set');
+  var langReady = Promise.resolve();
   $('#langToggle').addEventListener('click', function(){
     applyLang(LANG === 'it' ? 'en' : 'it');
     if (hooks.refresh) hooks.refresh();
@@ -1043,7 +1006,6 @@ body{margin:0}
 
   /* ================= motion ================= */
   window.__goto = function(sel){ if (lenis) lenis.scrollTo(sel, {immediate: true, force: true}); else { var el = document.querySelector(sel); if (el) el.scrollIntoView(); } };
-  gsap.from('.lang-eyebrow, .lang-line, .lang-btn', {y: 34, autoAlpha: 0, stagger: 0.08, duration: 1.1, ease: 'expo.out', delay: 0.1});
   hooks.refresh = function(){ ScrollTrigger.refresh(); };
   gsap.registerPlugin(ScrollTrigger);
   ScrollTrigger.config({ignoreMobileResize: true});
