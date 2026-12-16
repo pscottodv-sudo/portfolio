@@ -80,7 +80,7 @@
       '<header class="top"><a class="brand" href="/"><b>' + NAME + '</b><span class="mono">Photographer &amp; DoP · Naples / Milan</span></a>' +
       '<nav class="m mono"><a href="/">Portfolio</a><a href="/work/">Index</a><a href="/about/">About</a><a href="/#contact">Contact</a></nav></header>\n' +
       o.body +
-      '\n<footer class="mono"><span>© ' + NAME + '</span><a href="/">paoloscotto.it</a><a href="mailto:' + esc(o.email) + '">' + esc(o.email) + '</a>' + (o.ig ? '<a href="https://www.instagram.com/' + esc(o.ig) + '/" rel="me">Instagram @' + esc(o.ig) + '</a>' : '') + '</footer>\n</div>\n</body>\n</html>\n';
+      '\n<footer class="mono"><span>© ' + NAME + '</span><a href="/">paoloscotto.it</a><a href="/privacy/">Privacy &amp; cookies</a><a href="mailto:' + esc(o.email) + '">' + esc(o.email) + '</a>' + (o.ig ? '<a href="https://www.instagram.com/' + esc(o.ig) + '/" rel="me">Instagram @' + esc(o.ig) + '</a>' : '') + '</footer>\n</div>\n</body>\n</html>\n';
   }
 
   function personRef(C){
