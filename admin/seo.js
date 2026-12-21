@@ -74,8 +74,7 @@
       '<meta name="robots" content="index,follow,max-image-preview:large">\n<link rel="canonical" href="' + esc(o.url) + '">\n' +
       '<meta property="og:site_name" content="' + NAME + '">\n<meta property="og:title" content="' + esc(o.ogTitle || o.title) + '">\n<meta property="og:description" content="' + esc(o.desc) + '">\n' +
       '<meta property="og:type" content="' + (o.ogType || 'article') + '">\n<meta property="og:url" content="' + esc(o.url) + '">\n' + (o.image ? '<meta property="og:image" content="' + esc(abs(o.image)) + '">\n<meta name="twitter:card" content="summary_large_image">\n' : '') +
-      '<meta name="theme-color" content="#0A0A0A">\n<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
-      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@400&display=swap">\n<style>' + CSS + '</style>\n' +
+      '<meta name="theme-color" content="#0A0A0A">\n<link rel="stylesheet" href="/fonts/antonio.css">\n<style>' + CSS + '</style>\n' +
       '<script type="application/ld+json">' + json(o.ld) + '</script>\n</head>\n<body>\n<div class="w">\n' +
       '<header class="top"><a class="brand" href="/"><b>' + NAME + '</b><span class="mono">Photographer &amp; DoP · Naples / Milan</span></a>' +
       '<nav class="m mono"><a href="/">Portfolio</a><a href="/work/">Index</a><a href="/about/">About</a><a href="/#contact">Contact</a></nav></header>\n' +

@@ -32,9 +32,8 @@
  {"@type":"WebSite","@id":"https://paoloscotto.it/#site","url":"https://paoloscotto.it/","name":"Paolo Scotto di Vettimo","inLanguage":["en","it"],"publisher":{"@id":"https://paoloscotto.it/#paolo"}}
 ]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;400&display=swap">
+<link rel="preload" href="/fonts/antonio-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/fonts/antonio.css">
 <style>
 /* Layout: one continuous concrete-grey ground for the whole site; the photographs are the only colour.
    The opening settles from full-bleed into a framed print; the work lives on a pinned WebGL globe of photographs
@@ -1282,6 +1281,15 @@ body{margin:0}
           if (hh > bh * 1.15){ hh = bh * 1.15; w = hh * ia; }
           if (w > bw * 1.3){ w = bw * 1.3; hh = w / ia; }
           c = Object.assign({}, c, {ar: ia});
+          /* keep photo + name + button above the hint line at the bottom (short laptop screens) */
+          var whd = $('.work-head'), topMin = (whd ? whd.offsetTop + whd.offsetHeight : 90) + 14;
+          var lh = (labels[k] && labels[k].offsetHeight) || 130, hintH = 74;
+          var maxBottom = H - hintH - 18 - lh, cyPx = c.cy * H;
+          if (cyPx + hh / 2 > maxBottom){
+            cyPx = maxBottom - hh / 2;
+            if (cyPx - hh / 2 < topMin){ var sc = Math.max(0.4, (maxBottom - topMin) / hh); w *= sc; hh *= sc; cyPx = maxBottom - hh / 2; }
+            c.cy = cyPx / H;
+          }
         } else {
           var m = MB[k]; w = m.w; hh = m.h;
           c = {cx: (m.x + w / 2) / W, cy: (m.y + hh / 2) / H, ar: ia, z: 1.6, rz: [-1.1, 0.9, -0.7][k], ry: 0, side: k === 1 ? 'left' : 'right'};
